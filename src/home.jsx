@@ -35,7 +35,7 @@ const STEPS = [
 const FAQ = [
   ["Are the components free?","Yes. Every interaction and its source code are free to use and copy. No sign-in is needed."],
   ["What do I need to use them?","React 18 or newer. Most components use framer-motion and lucide-react. Distortion Waves also needs the distortion-waves package."],
-  ["Can I change how they look?","Yes. Slide to Confirm, Upload Dropzone, Distortion Waves and Border Beam have live controls, and the preview responds as you change them."],
+  ["Can I change how they look?","Yes. Slide to Confirm and Upload Dropzone have live controls. Distortion Waves and Border Beam have interactive previews."],
   ["Do they work outside React?","These versions are written for React. The Daylight Toggle ships as plain HTML, CSS and JS."]
 ];
 const TILES = [
