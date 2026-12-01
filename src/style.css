@@ -95,6 +95,15 @@ body{background:var(--lib-bg);color:var(--lib-ink)}
 .stage-preview.folders{background:radial-gradient(ellipse at center,#202321,#0a0b0a 73%)}
 .stage-preview.trail>div>div{color:#ffffff55}
 .detail-demo .stage:has(.dw-demo){min-height:560px}
+.detail-demo .stage:has(.border-beam-demo){height:720px;min-height:720px}
+.beam-strength{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;color:#aaa;font-size:12px}
+.beam-strength input{width:100%;accent-color:#4388ff}
+.beam-strength output{min-width:38px;text-align:right;color:#ddd;font-variant-numeric:tabular-nums}
+.wave-controls button:focus-visible,.beam-strength input:focus-visible{outline:2px solid #76aaff;outline-offset:2px}
+.hm-live.border-beam .border-beam-demo{min-height:380px;padding:16px}
+.hm-live.border-beam .border-beam-row-full{min-height:350px}
+.hm-live.border-beam .border-beam-row-split{display:none}
+@media(max-width:760px){.detail-demo .stage:has(.border-beam-demo){height:600px;min-height:600px}}
 .catalog-card-icon{width:29px;height:29px;display:grid;place-items:center;border:1px solid #ffffff0c;border-radius:8px;background:#222;color:#b9c9e4}
 .catalog-card:hover .catalog-card-icon{background:#292929;color:#e0eaff}
 
