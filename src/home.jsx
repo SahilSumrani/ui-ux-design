@@ -35,7 +35,7 @@ const STEPS = [
 const FAQ = [
   ["Are the components free?","Yes. Every interaction and its source code are free to use and copy. No sign-in is needed."],
   ["What do I need to use them?","React 18 or newer. Most components use framer-motion and lucide-react. Distortion Waves also needs the distortion-waves package."],
-  ["Can I change how they look?","Yes. Slide to Confirm, Upload Dropzone and Distortion Waves have live controls, and the code panel updates as you change them."],
+  ["Can I change how they look?","Yes. Slide to Confirm, Upload Dropzone, Distortion Waves and Border Beam have live controls, and the preview responds as you change them."],
   ["Do they work outside React?","These versions are written for React. The Daylight Toggle ships as plain HTML, CSS and JS."]
 ];
 const TILES = [
@@ -50,7 +50,7 @@ export function HomePage({data, icons, Preview, cardImages, go, href, previews})
   const [open, setOpen] = useState(0);
   const [filter,setFilter]=useState("All");
   const [menuOpen,setMenuOpen]=useState(false);
-  const categories={Cards:["glass","swap","tilt"],Images:["folders","spread","accordion","lens","trail"],Controls:["daylight","magnetic","dock","segmented","slide-confirm","upload","distortion-wave"]};
+  const categories={Cards:["glass","swap","tilt"],Images:["folders","spread","accordion","lens","trail"],Controls:["daylight","magnetic","dock","segmented","slide-confirm","upload","distortion-wave","border-beam"]};
   const visible=data.filter(item=>filter==="All"||categories[filter]?.includes(item.id));
   const jump = id => e => {e.preventDefault(); document.getElementById(id)?.scrollIntoView({behavior:"smooth"})};
   return <div className="hm">

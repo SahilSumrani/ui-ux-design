@@ -355,3 +355,15 @@ body{background:var(--lib-bg);color:var(--lib-ink)}
   .detail-playground { grid-template-columns: minmax(0, 1fr); }
   .detail-demo .stage { min-height: 520px; }
 }
+.beam-aside{gap:16px}
+.beam-aside .wave-aside-heading{margin-bottom:-5px}
+.beam-controls{display:grid;gap:17px}
+.beam-controls .wave-control-group{display:grid;gap:9px}
+.beam-controls .wave-type-grid{display:flex;flex-wrap:wrap;gap:6px}
+.beam-controls .wave-type-grid button{font-size:12px;padding:8px 10px}
+.beam-strength{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;color:#aaa;font-size:12px}
+.beam-strength input{width:100%;accent-color:#4388ff}
+.beam-strength output{min-width:38px;text-align:right;color:#ddd;font-variant-numeric:tabular-nums}
+.beam-controls button:focus-visible,.beam-strength input:focus-visible{outline:2px solid #6ea4ff;outline-offset:2px}
+@media(max-width:760px){.beam-controls{gap:15px}.beam-controls .wave-type-grid{gap:5px}}
+
