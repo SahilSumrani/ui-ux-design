@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./distortion-wave.css";
-import { Check, Coins } from "lucide-react";
+import { Check, Coins, LoaderCircle } from "lucide-react";
 import { DistortionWave } from "distortion-waves";
 
 /** Transfer and Center examples for the Distortion Waves playground. */
@@ -64,6 +64,7 @@ function CreditsAdded() {
       <h2>Credits added</h2>
       <p className="dw-credit-balance">Current balance: $85.73</p>
       <CreditRows />
+      <span className="dw-done-hint">Your credits are ready to use.</span>
     </div>
   );
 }
@@ -116,7 +117,8 @@ export function DistortionWaveDemo({ type = "vertical" }) {
 
   function handleFinish(revealed) {
     if (!isCenter || !revealed) return;
-    resetTimer.current = window.setTimeout(() => setSent(false), 1900);
+    // Leave the completed state on screen long enough to read and acknowledge.
+    resetTimer.current = window.setTimeout(() => setSent(false), 5000);
   }
 
   return (
@@ -139,7 +141,7 @@ export function DistortionWaveDemo({ type = "vertical" }) {
             disabled={processing}
             onClick={handleAction}
           >
-            {isCenter ? (processing ? "Processing…" : sent ? "Done" : "Buy $20 tokens") : "Confirm"}
+            {isCenter && processing ? <><LoaderCircle className="dw-spinner" size={17} aria-hidden="true" />Processing…</> : isCenter ? (sent ? "Done" : "Buy $20 tokens") : "Confirm"}
           </button>
         </div>
       )}
