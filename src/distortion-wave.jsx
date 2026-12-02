@@ -110,13 +110,16 @@ export function DistortionWaveDemo({ type = "vertical" }) {
 
     setProcessing(true);
     processingTimer.current = window.setTimeout(() => {
-      setProcessing(false);
       setSent(true);
     }, 850);
   }
 
   function handleFinish(revealed) {
     if (!isCenter || !revealed) return;
+    // Keep the live overlay in its processing state for the entire wave.
+    // Swapping it to Done before the canvas clears makes the button appear
+    // over the still-moving snapshots and reads as a doubled/ghosted frame.
+    setProcessing(false);
     // Leave the completed state on screen long enough to read and acknowledge.
     resetTimer.current = window.setTimeout(() => setSent(false), 5000);
   }
