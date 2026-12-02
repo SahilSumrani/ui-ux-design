@@ -112,6 +112,73 @@ body{background:var(--lib-bg);color:var(--lib-ink)}
 .library-sidebar::-webkit-scrollbar{display:none;width:0;height:0}
 .sidebar-home{white-space:nowrap}
 .sidebar-label{justify-content:flex-start}
+
+/* Distortion Waves follows the compact centered playground layout in its reference. */
+@media(min-width:1121px){
+  .library-app.distortion-page{--lib-shell:min(1200px,calc(100vw - 40px));--lib-nav:240px;--lib-offset:max(20px,calc(50vw - 600px));--lib-pad-left:9px;--lib-pad-right:24px;--lib-aside:243px;--lib-gap:14px}
+}
+.distortion-page .dw-detail-heading{padding-top:26px;padding-bottom:23px}
+.distortion-page .dw-title-icon{width:46px;height:46px;display:grid;place-items:center;margin-bottom:17px;border:1px solid #3a3a3a;border-radius:12px;background:#282828;color:#a9a9a9}
+.distortion-page .dw-detail-heading h1{font-size:42px;letter-spacing:-.055em}
+.distortion-page .dw-detail-heading p{max-width:900px;font-size:15px;line-height:1.55}
+.distortion-page .detail-demo .stage{height:640px;min-height:640px}
+.distortion-page .detail-aside{min-height:640px}
+.distortion-page .stage-preview.distortion-wave{background:#171717}
+.distortion-page .dw-card{background:#202020}
+.distortion-page .detail-demo .stage-tools{display:none}
+.distortion-page .detail-demo .stage-replay{left:50%;right:auto;bottom:17px;width:auto;min-width:68px;height:40px;padding:0 15px;transform:translateX(-50%);border-radius:999px;background:#222;color:#e5e5e5;box-shadow:none;font-size:12px}
+@media(max-width:1120px){
+  .library-app.distortion-page{--lib-nav:238px;--lib-aside:270px;--lib-gap:12px}
+  .distortion-page .detail-demo .stage{height:clamp(520px,58vw,640px);min-height:520px}
+  .distortion-page .detail-aside{min-height:520px}
+}
+@media(max-width:760px){
+  .distortion-page .dw-detail-heading{padding:20px 0 18px}
+  .distortion-page .dw-detail-heading h1{font-size:32px}
+  .distortion-page .dw-detail-heading p{font-size:13px}
+  .distortion-page .detail-demo .stage{height:clamp(450px,125vw,560px);min-height:450px}
+  .distortion-page .detail-aside{min-height:0}
+}
+.distortion-page .library-main{padding-top:96px}
+.distortion-page .dw-detail-heading{padding-top:10px;padding-bottom:10px}
+.distortion-page .dw-detail-heading p{font-size:14px}.distortion-page .dw-playground{grid-template-columns:minmax(0,1fr) 305px;gap:15px;padding-top:16px}
+.distortion-page .dw-playground .detail-demo .stage{height:560px;min-height:560px}
+.distortion-page .dw-playground .detail-aside{min-height:560px}
+.distortion-page .dt-label{margin-top:20px}
+.distortion-page .dw-detail-heading h1{font-size:46px}
+.distortion-page .dw-detail-heading p{max-width:1050px;font-size:16px;line-height:1.55}
+.distortion-page .detail-tabs{height:48px}
+.distortion-page .dt-pill{font-size:14px}
+.distortion-page .dt-plat{font-size:16px}
+.distortion-page .dw-playground .dw-demo{width:min(440px,calc(100% - 40px))!important;height:470px!important;max-width:calc(100% - 40px);transform:translateY(-34px)}
+.distortion-page .dw-playground .dw-card{width:100%;height:100%;border-radius:28px;background:#202020}
+.distortion-page .dw-playground .dw-review{padding:28px 24px 24px}
+.distortion-page .dw-playground .dw-action{height:50px;font-size:15px}
+.distortion-page .dw-playground .dw-card h2{font-size:34px}
+.distortion-page .dw-playground .dw-amount{font-size:40px}
+.distortion-page .dw-playground .dw-detail{font-size:15px}
+.distortion-page .dw-playground .wave-aside{padding:20px 19px 16px}
+.distortion-page .dw-playground .wave-aside-heading h2{margin-bottom:19px;font-size:20px}
+.distortion-page .dw-playground .wave-control-group h3{font-size:14px}
+.distortion-page .dw-playground .wave-control-group p{font-size:13px;line-height:1.5}
+.distortion-page .dw-playground .wave-type-grid button{min-height:38px;padding-inline:16px;font-size:14px}
+.distortion-page .detail-caption{display:none}
+@media(max-width:760px){
+  .distortion-page .dw-playground{grid-template-columns:minmax(0,1fr);gap:10px;padding-top:13px}
+  .distortion-page .dw-playground .detail-demo .stage{height:clamp(535px,150vw,620px);min-height:535px}
+  .distortion-page .dw-playground .detail-aside{min-height:200px}
+  .distortion-page .dw-playground .dw-demo{width:min(440px,calc(100% - 30px))!important;height:min(470px,calc(150vw - 44px))!important;min-height:400px}
+  .distortion-page .dw-detail-heading h1{font-size:34px}
+  .distortion-page .dw-detail-heading p{font-size:14px}
+  .distortion-page .dt-right{gap:6px}
+  .distortion-page .dt-plat{font-size:11px}
+  .distortion-page .dt-copy-prompt{font-size:10px;padding-inline:8px}
+  .distortion-page .dw-playground .dw-card h2{font-size:28px}
+  .distortion-page .dw-playground .dw-amount{font-size:34px}
+  .distortion-page .dw-playground .dw-detail{font-size:13px}
+}
+@media(max-width:1120px){.distortion-page .library-main{padding-top:94px}}
+@media(max-width:760px){.distortion-page .library-main{padding-top:82px}.distortion-page .dw-detail-heading{padding-top:9px;padding-bottom:16px}}
 .component-nav{gap:3px}
 .component-nav a{height:39px;gap:10px;padding-inline:9px;font-size:13px;white-space:nowrap}
 .nav-icon{width:29px;height:29px;flex:none;display:grid;place-items:center;border:1px solid #ffffff08;border-radius:8px;background:#282828;color:#898989}
