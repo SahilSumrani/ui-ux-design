@@ -111,7 +111,7 @@ export function DistortionWaveDemo({ type = "vertical" }) {
     setProcessing(true);
     processingTimer.current = window.setTimeout(() => {
       setSent(true);
-    }, 850);
+    }, 250);
   }
 
   function handleFinish(revealed) {
