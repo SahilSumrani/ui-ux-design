@@ -121,7 +121,7 @@ export function DistortionWaveDemo({ type = "vertical" }) {
     // over the still-moving snapshots and reads as a doubled/ghosted frame.
     setProcessing(false);
     // Leave the completed state on screen long enough to read and acknowledge.
-    resetTimer.current = window.setTimeout(() => setSent(false), 5000);
+    resetTimer.current = window.setTimeout(() => setSent(false), 8000);
   }
 
   return (
