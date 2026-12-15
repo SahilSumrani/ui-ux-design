@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./distortion-wave.css";
-import { Check, Coins, LoaderCircle } from "lucide-react";
+import { Check, LoaderCircle } from "lucide-react";
 import { DistortionWave } from "distortion-waves";
+import { DistortionWaveBadge } from "./distortion-wave-badge.jsx";
 
 /** Transfer and Center examples for the Distortion Waves playground. */
 
@@ -46,25 +47,25 @@ function CreditRows() {
   );
 }
 
-function CreditsCard({ sourceRef }) {
+function CreditsCard({ sourceRef, done, dip }) {
   return (
     <div className="dw-card dw-credits">
-      <span className="dw-token" ref={sourceRef} aria-hidden="true"><Coins size={26} strokeWidth={1.8} /></span>
-      <h2>Add credits</h2>
+      <DistortionWaveBadge sourceRef={sourceRef} done={done} dip={dip} />
+      <h2>{done ? "Credits added" : "Add credits"}</h2>
       <p className="dw-credit-balance">Current balance: $65.73</p>
       <CreditRows />
     </div>
   );
 }
 
-function CreditsAdded() {
+function CreditsAdded({ done, dip }) {
   return (
     <div className="dw-card dw-credits dw-credits-added">
-      <span className="dw-check dw-credit-check" aria-hidden="true"><Check size={27} strokeWidth={2.8} /></span>
-      <h2>Credits added</h2>
-      <p className="dw-credit-balance">Current balance: $85.73</p>
+      <DistortionWaveBadge done={done} dip={dip} />
+      <h2>{done ? "Credits added" : "Add credits"}</h2>
+      <p className="dw-credit-balance">Current balance: {done ? "$85.73" : "$65.73"}</p>
       <CreditRows />
-      <span className="dw-done-hint">Your credits are ready to use.</span>
+      {done && <span className="dw-done-hint">Your credits are ready to use.</span>}
     </div>
   );
 }
@@ -84,14 +85,19 @@ function Receipt() {
 export function DistortionWaveDemo({ type = "vertical" }) {
   const [sent, setSent] = useState(false);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState(false);
+  const [dip, setDip] = useState(false);
+  const wave = useRef(null);
   const button = useRef(null);
   const token = useRef(null);
   const processingTimer = useRef(null);
+  const doneTimer = useRef(null);
   const resetTimer = useRef(null);
   const isCenter = type === "center";
 
   useEffect(() => () => {
     window.clearTimeout(processingTimer.current);
+    window.clearTimeout(doneTimer.current);
     window.clearTimeout(resetTimer.current);
   }, []);
 
@@ -99,7 +105,12 @@ export function DistortionWaveDemo({ type = "vertical" }) {
     if (processing) return;
     if (sent) {
       window.clearTimeout(resetTimer.current);
+      window.clearTimeout(doneTimer.current);
+      wave.current?.reset();
       setSent(false);
+      setDone(false);
+      setProcessing(false);
+      setDip(false);
       return;
     }
 
@@ -110,23 +121,34 @@ export function DistortionWaveDemo({ type = "vertical" }) {
 
     setProcessing(true);
     processingTimer.current = window.setTimeout(() => {
+      setDip(true);
       setSent(true);
-    }, 250);
+      // The reference morphs the live badge just after the ring has left it.
+      doneTimer.current = window.setTimeout(() => {
+        setDone(true);
+        setDip(false);
+      }, 353);
+    }, 1200);
   }
 
   function handleFinish(revealed) {
     if (!isCenter || !revealed) return;
-    // Keep the live overlay in its processing state for the entire wave.
-    // Swapping it to Done before the canvas clears makes the button appear
-    // over the still-moving snapshots and reads as a doubled/ghosted frame.
     setProcessing(false);
-    // Leave the completed state on screen long enough to read and acknowledge.
-    resetTimer.current = window.setTimeout(() => setSent(false), 8000);
+    // The original playground returns to its initial state after a short hold.
+    resetTimer.current = window.setTimeout(() => {
+      wave.current?.reset();
+      setSent(false);
+      setDone(false);
+      setProcessing(false);
+      setDip(false);
+    }, 2000);
   }
 
   return (
     <DistortionWave
+      ref={wave}
       className="dw-demo"
+      data-wave-type={type}
       data-sent={sent ? "true" : "false"}
       data-processing={processing ? "true" : "false"}
       type={type}
@@ -134,7 +156,7 @@ export function DistortionWaveDemo({ type = "vertical" }) {
       revealed={sent}
       onFinish={handleFinish}
       source={isCenter ? token : button}
-      revealedContent={isCenter ? <CreditsAdded /> : <Receipt />}
+      revealedContent={isCenter ? <CreditsAdded done={done} dip={dip} /> : <Receipt />}
       overlay={sent && !isCenter ? null : (
         <div className="dw-overlay">
           <button
@@ -144,18 +166,18 @@ export function DistortionWaveDemo({ type = "vertical" }) {
             disabled={processing}
             onClick={handleAction}
           >
-            {isCenter && processing ? <><LoaderCircle className="dw-spinner" size={17} aria-hidden="true" />Processing…</> : isCenter ? (sent ? "Done" : "Buy $20 tokens") : "Confirm"}
+            {isCenter && processing ? <><LoaderCircle className="dw-spinner" size={17} aria-hidden="true" />Processing...</> : isCenter ? (done ? "Done" : "Buy $20 tokens") : "Confirm"}
           </button>
         </div>
       )}
       style={{
-        width: "min(440px, calc(100vw - 48px))",
-        height: 470,
-        borderRadius: 28,
+        width: isCenter ? "min(380px, calc(100vw - 48px))" : "min(440px, calc(100vw - 48px))",
+        height: isCenter ? 386 : 470,
+        borderRadius: isCenter ? 38 : 28,
         overflow: "hidden",
       }}
     >
-      {isCenter ? <CreditsCard sourceRef={token} /> : <Review />}
+      {isCenter ? <CreditsCard sourceRef={token} done={done} dip={dip} /> : <Review />}
     </DistortionWave>
   );
 }

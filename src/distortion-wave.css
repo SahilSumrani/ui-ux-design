@@ -14,6 +14,18 @@
   min-height:0
 }
 
+.dw-badge-slot {
+  position:relative;
+  display:block;
+  flex:none;
+  margin-bottom:12px
+}
+
+.dw-badge-canvas {
+  position:absolute;
+  pointer-events:none
+}
+
 .dw-card {
   box-sizing:border-box;
   width:100%;
@@ -191,6 +203,10 @@
   text-align:center
 }
 
+.dw-demo[data-wave-type="center"] .dw-credits {
+  padding:31px 21px 21px
+}
+
 .dw-token {
   display:grid;
   place-items:center;
@@ -227,7 +243,9 @@
   align-items:center;
   justify-content:flex-start;
   gap:14px;
-  padding:13px 0;
+  min-height:44px;
+  box-sizing:border-box;
+  padding:0;
   color:#f0f0f1;
   font-size:14px
 }
@@ -258,6 +276,17 @@
 
 .dw-credits-added .dw-credit-lines {
   margin-top:26px
+}
+.dw-demo[data-wave-type="center"] .dw-credit-lines {
+  margin-top:20px;
+  padding:1px 14px;
+  border:1px solid #ffffff10;
+  border-radius:24px;
+}
+.dw-demo[data-wave-type="center"] .dw-credit-lines .dw-line {
+  gap:12px;
+  min-height:44px;
+  font-size:14px;
 }
 .dw-done-hint {
   margin-top:14px;

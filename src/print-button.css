@@ -1,0 +1,47 @@
+.print-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  color: #f5f5f5;
+  background: #262626;
+  transition: background .2s, color .2s;
+}
+.print-button--idle:hover { background: #363636; }
+.print-button--done {
+  cursor: default;
+  color: color-mix(in srgb, var(--tone), white 30%);
+  background: color-mix(in srgb, var(--tone) 20%, transparent);
+}
+.print-button:focus-visible { outline: 2px solid #a3a3a3; outline-offset: 3px; }
+.print-button-inner { position: relative; display: flex; align-items: center; gap: 8px; height: 100%; width: max-content; }
+.print-button-label { position: relative; overflow: hidden; }
+.print-button-swap { display: block; white-space: nowrap; }
+.print-button-prefix { margin-right: 6px; }
+.print-button-count { display: inline-flex; align-items: baseline; }
+.print-button-number { display: inline-block; text-align: right; }
+.print-button-slash { margin: 0 4px; opacity: .35; }
+.print-button-total { opacity: .55; }
+.print-button-glyph { flex: none; overflow: visible; }
+.print-button-check { stroke: #101010; }
+@media (prefers-reduced-motion: reduce) {
+  .print-button { transition: none; }
+}
+.print-preview { display: grid; place-items: center; width: 100%; min-height: 180px; }
+.print-preview-sample { display: inline-flex; }
+.detail-demo .print-preview-sample { transform: scale(1.4); transform-origin: center; }
+.print-controls label { display: grid; gap: 8px; color: #bdbdbd; font-size: 13px; }
+.print-controls input:not([type="range"]):not([type="color"]) {
+  width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid #383838;
+  border-radius: 8px; background: #202020; color: #f5f5f5; font: inherit;
+}
+.print-controls input[type="color"] { width: 48px; height: 32px; padding: 2px; background: #202020; border: 1px solid #383838; border-radius: 6px; }

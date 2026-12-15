@@ -8,6 +8,7 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@number-flow/react": "^0.6.2",
     "@vitejs/plugin-react": "^4.3.4",
     "border-beam": "^1.4.1",
     "distortion-waves": "^0.1.0",
@@ -16,6 +17,7 @@
     "motion": "^12.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-use-measure": "^2.1.7",
     "vite": "^6.0.0"
   }
 }
