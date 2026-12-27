@@ -2,6 +2,8 @@ import React, {useEffect, useRef, useState} from "react";
 import {ArrowRight, ChevronDown} from "lucide-react";
 import {BaffleLogo} from "./components.jsx";
 import {AmbientBackground} from "./ambient-background.jsx";
+import {CopyAction} from "./clipboard.jsx";
+import {IslandTimer} from "./island-timer.jsx";
 import {Curtains} from "./components/breeze/curtains.jsx";
 
 /* Mounts a live preview only while its card is on screen. */
@@ -16,34 +18,36 @@ function useInView(){
   return [ref, seen];
 }
 
-function CatalogCard({item, Icon, Preview, href, go, previews}){
-  const [ref, seen] = useInView();
-  return <a className="hm-card" href={href} onClick={e=>go(href,e)}>
-    <div className="hm-stage" ref={ref}>
-      {seen && (item.id==="distortion-wave"?<div className="hm-wave-static" aria-hidden="true"><span>✓</span><b>TRANSFER COMPLETE</b><strong>Money sent</strong><small>$1,250.00</small></div>:<div className={`stage-preview ${item.id} hm-live`} aria-hidden="true"><Preview id={item.id} {...previews}/></div>)}
-    </div>
-    <div className="hm-meta">
-      <span className="hm-ico"><Icon size={20} strokeWidth={1.6}/></span>
-      <span className="hm-meta-text"><span className="hm-name">{item.title}</span><span className="hm-desc">{item.subtitle}</span></span>
-    </div>
-  </a>;
+function ScaledPreview({item, Preview, previews}){
+  const ref=useRef(null),[scale,setScale]=useState(.5);
+  useEffect(()=>{
+    const el=ref.current;if(!el)return;
+    const sizes={magnetic:[180,80],segmented:[320,90],dock:[390,130],"print-button":[200,90],"slide-confirm":[320,100],upload:[320,260],"glow-prompt":[480,260],"border-beam":[480,350],glass:[340,260],tilt:[240,300],spread:[320,330],lens:[320,270],trail:[420,310],accordion:[390,250],folders:[460,240],daylight:[520,320],swap:[400,360],"distortion-wave":[460,500]};
+    const [w,h]=sizes[item.id]||[560,440];
+    const measure=()=>setScale(Math.min(el.clientWidth/w,el.clientHeight/h,1.6));
+    measure();const observer=new ResizeObserver(measure);observer.observe(el);
+    return()=>observer.disconnect();
+  },[item.id]);
+  return <div className="hm-preview-area" ref={ref}>
+    {item.id==="island-timer"?<IslandTimer/>:
+      <div className={`stage-preview ${item.id} hm-gallery-live`} style={{transform:`translate(-50%, -50%) scale(${scale})`}}><Preview id={item.id} {...previews}/></div>}
+  </div>
 }
 
-function HeroShowcase({data, Preview, href, go, previews}){
-  const columns=[["glass","magnetic"],["folders","tilt"],["swap","segmented"],["spread","print-button"]];
-  return <div className="hm-showcase" aria-label="Component previews">
-    <div className="hm-showcase-grid">
-      {columns.map((column,index)=><div className="hm-showcase-column" key={index}>
-        {column.map(id=>{const item=data.find(entry=>entry.id===id); if(!item)return null;
-          return <a key={id} className="hm-showcase-card" href={href(item)} onClick={e=>go(href(item),e)}>
-            <span className="hm-showcase-label">{item.title}</span>
-            <div className="hm-showcase-stage" aria-hidden="true"><div className={`hm-showcase-preview stage-preview ${id}`}><Preview id={id} {...previews}/></div></div>
-          </a>
-        })}
-      </div>)}
+function CatalogCard({item, Icon, Preview, href, go, previews}){
+  const [ref, seen] = useInView();
+  return <article className={`hm-card hm-community-card hm-card--${item.id}`}>
+    <div className="hm-stage" ref={ref}>
+      {seen?<ScaledPreview item={item} Preview={Preview} previews={previews}/>:<div className="hm-preview-placeholder"/>}
     </div>
-  </div>;
+    <a className="hm-meta" href={href} onClick={e=>go(href,e)}>
+      <span className="hm-ico">{Icon&&<Icon size={20} strokeWidth={1.6}/>}</span>
+      <span className="hm-meta-text"><span className="hm-name">{item.title}</span><span className="hm-desc">{item.subtitle}</span></span>
+    </a>
+    <div className="hm-card-actions"><CopyAction item={item}/><CopyAction item={item} kind="prompt"/></div>
+  </article>;
 }
+
 
 const STEPS = [
   ["Pick a component","Open any card and play with the live preview. Tune its settings in the side panel."],
@@ -65,6 +69,7 @@ const TILES = [
 ];
 
 export function HomePage({data, icons, Preview, cardImages, go, href, previews}){
+  const galleryOnly=window.location.pathname.replace(/\/$/,"")==="/components";
   const [open, setOpen] = useState(0);
   const [filter,setFilter]=useState("All");
   const [menuOpen,setMenuOpen]=useState(false);
@@ -74,13 +79,13 @@ export function HomePage({data, icons, Preview, cardImages, go, href, previews})
     update(); window.addEventListener("scroll",update,{passive:true});
     return ()=>window.removeEventListener("scroll",update);
   },[]);
-  const categories={Cards:["glass","swap","tilt"],Images:["folders","spread","accordion","lens","trail"],Controls:["daylight","magnetic","dock","segmented","slide-confirm","upload","distortion-wave","border-beam","print-button"]};
+  const categories={Cards:["glass","swap","tilt"],Images:["folders","spread","accordion","lens","trail"],Controls:["island-timer","glow-prompt","daylight","magnetic","dock","segmented","slide-confirm","upload","distortion-wave","border-beam","print-button"]};
   const visible=data.filter(item=>filter==="All"||categories[filter]?.includes(item.id));
   const jump = id => e => {e.preventDefault(); document.getElementById(id)?.scrollIntoView({behavior:"smooth"})};
   return <div className="hm">
-    <div className="hm-breeze-curtains" aria-hidden="true">
+    {!galleryOnly&&<div className="hm-breeze-curtains" aria-hidden="true">
       <Curtains shape="parted" topFade={56} color="#334c89" accentColor="#496bb2" />
-    </div>
+    </div>}
     <header className={`hm-nav ${scrolled?"hm-nav--scrolled":""}`}><div className="hm-nav-in">
       <a href="/" onClick={e=>go("/",e)} className="hm-brand"><BaffleLogo/><span>Motif</span></a>
       <nav className="hm-links"><a href="#components" onClick={jump("components")}>Components</a><a href="#how" onClick={jump("how")}>How to use</a><a href="#faq" onClick={jump("faq")}>FAQs</a></nav>
@@ -89,7 +94,7 @@ export function HomePage({data, icons, Preview, cardImages, go, href, previews})
       {menuOpen&&<nav className="hm-drawer"><a href="#components" onClick={e=>{jump("components")(e);setMenuOpen(false)}}>Components</a><a href="#how" onClick={e=>{jump("how")(e);setMenuOpen(false)}}>How to use</a><a href="#faq" onClick={e=>{jump("faq")(e);setMenuOpen(false)}}>FAQs</a><a className="hm-pill hm-pill--blue" href={href(data[0])} onClick={e=>{go(href(data[0]),e);setMenuOpen(false)}}>Try it</a></nav>}
     </div></header>
 
-    <section className="hm-hero">
+    {!galleryOnly&&<section className="hm-hero">
       <h1>Components for<br/>next-gen UI</h1>
       <p className="hm-sub">Tactile React interactions, ready to copy<br className="hm-sub-break"/> into your app and make them your own.</p>
       <div className="hm-cta"><a className="hm-btn hm-btn--blue" href="#how" onClick={jump("how")}>Get started</a><a className="hm-btn" href="#components" onClick={jump("components")}>Browse components</a></div>
@@ -98,10 +103,9 @@ export function HomePage({data, icons, Preview, cardImages, go, href, previews})
           <span className="hm-tile-stage">{art==="logo"?<BaffleLogo className="hm-tile-logo"/>:<img src={cardImages[art].src} alt="" draggable="false"/>}</span>
           <span className="hm-tile-pill">{label}<ChevronDown size={14}/></span></a>})}
       </div>
-    </section>
+    </section>}
 
-    <HeroShowcase data={data} Preview={Preview} href={href} go={go} previews={previews}/>
-    <section id="components" className="hm-grid-wrap" aria-label="Components"><div className="hm-collection-head"><h2>Whole sections, already composed</h2><p>Explore ready-to-use motion interactions for your next project.</p></div><div className="hm-filters" role="group" aria-label="Filter components">{["All",...Object.keys(categories)].map(value=><button key={value} className={filter===value?"active":""} aria-pressed={filter===value} onClick={()=>setFilter(value)}>{value}</button>)}</div><div className="hm-grid">
+    <section id="components" className="hm-grid-wrap" aria-label="Components"><div className="hm-collection-head"><h2>Component gallery</h2><p>Explore and interact with ready-to-use motion components.</p></div><div className="hm-filters" role="group" aria-label="Filter components">{["All",...Object.keys(categories)].map(value=><button key={value} className={filter===value?"active":""} aria-pressed={filter===value} onClick={()=>setFilter(value)}>{value}</button>)}</div><div className="hm-grid">
       {visible.map(item=><CatalogCard key={item.id} item={item} Icon={icons[item.id]} Preview={Preview} href={href(item)} go={go} previews={previews}/>)}
     </div></section>
 

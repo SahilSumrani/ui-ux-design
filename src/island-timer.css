@@ -1,0 +1,2 @@
+.it-stage{display:block;position:relative;container-type:inline-size;width:min(100%,460px);max-width:460px;aspect-ratio:4/5;overflow:hidden;border:1px solid #ffffff12;border-radius:16px;background:#222326}
+.it-stage::part(timer){display:block}

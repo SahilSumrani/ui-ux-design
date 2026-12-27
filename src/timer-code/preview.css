@@ -1,0 +1,7 @@
+:host{display:block;isolation:isolate;color-scheme:dark}
+.timer-root{position:relative;display:block;min-height:0;overflow:hidden;outline:none;background:radial-gradient(ellipse at 48% 30%,#2c2d30,#202124 74%);--hint:#85858d;--hint-strong:#b2b3bc}
+.stage{position:absolute;top:20%;left:0;width:100%;padding:0}
+.hintbox{font-size:3cqw;margin-bottom:5cqw}
+.phone{font-size:3cqw}
+.screen{background:linear-gradient(180deg,#292a2e,#1b1c20 65%,#202124)}
+.screen::before{background:linear-gradient(118deg,rgba(255,255,255,.07),transparent 36%)}

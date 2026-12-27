@@ -1761,7 +1761,9 @@ export function mountDaylightToggle(root) {
   };
 
   const measure = () => {
-    const box = root.getBoundingClientRect();
+    const rect = root.getBoundingClientRect();
+    // Canvas dimensions are layout pixels, even inside a scaled gallery preview.
+    const box = {width: root.clientWidth, height: root.clientHeight, left: rect.left, top: rect.top};
     const fullDpr = Math.min(2, devicePixelRatio || 1);
     const nextFullK = pickK((Math.round(box.height * fullDpr) / 1.32) * (1 - 0.046 * 2));
     if (nextFullK !== fullK) {
@@ -2215,12 +2217,13 @@ export function mountDaylightToggle(root) {
   });
   on(button, 'pointermove', (event) => {
     if (!drag || event.pointerId !== drag.id) return;
-    const dx = event.clientX - drag.start;
+    const scale = root.getBoundingClientRect().width / Math.max(root.clientWidth, 1) || 1;
+    const dx = (event.clientX - drag.start) / scale;
     if (Math.abs(dx) > 3) drag.moved = true;
     drag.want = drag.from + dx / Math.max(shape.travelCss, 1);
     const nowMs = performance.now();
     const dtMs = Math.max(nowMs - drag.lastT, 4);
-    const speed = (event.clientX - drag.lastX) / Math.max(shape.travelCss, 1) / (dtMs / 1000);
+    const speed = (event.clientX - drag.lastX) / scale / Math.max(shape.travelCss, 1) / (dtMs / 1000);
     drag.speed = drag.speed * 0.6 + speed * 0.4;
     drag.lastX = event.clientX;
     drag.lastT = nowMs;

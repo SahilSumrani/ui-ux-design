@@ -1,0 +1,7 @@
+import React, { useEffect, useId, useRef, useState } from "react";
+
+import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
+
+import { Plus, X, Ellipsis } from "lucide-react";
+
+export function TiltCard({src,label}){const mx=useMotionValue(.5),my=useMotionValue(.5),rx=useSpring(useTransform(my,[0,1],[14,-14]),{stiffness:180,damping:18}),ry=useSpring(useTransform(mx,[0,1],[-14,14]),{stiffness:180,damping:18}),gx=useTransform(mx,v=>`${v*100}%`),gy=useTransform(my,v=>`${v*100}%`),glare=useMotionTemplate`radial-gradient(circle at ${gx} ${gy}, rgba(255,255,255,.55), transparent 55%)`;return <div style={{perspective:900}}><motion.div onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();mx.set((e.clientX-r.left)/r.width);my.set((e.clientY-r.top)/r.height)}} onPointerLeave={()=>{mx.set(.5);my.set(.5)}} style={{rotateX:rx,rotateY:ry,border:"3px solid #fff",boxShadow:"0 24px 50px -20px rgba(0,0,0,.4)"}} className="relative h-64 w-48 overflow-hidden rounded-[18px]"><img src={src} alt={label||""} draggable={false} className="h-full w-full object-cover"/><motion.div className="pointer-events-none absolute inset-0 mix-blend-overlay" style={{background:glare}}/>{label&&<span className="absolute bottom-3 left-3 rounded-full px-3 py-1 text-xs font-medium" style={{background:"#fff",color:"#111"}}>{label}</span>}</motion.div></div>}
